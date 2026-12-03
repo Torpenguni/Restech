@@ -76,3 +76,28 @@ h1 em, h2 em, p em { font-style: normal; }
   & th { @apply border border-line bg-mist px-3 py-2 text-left font-semibold; }
   & td { @apply border border-line bg-white px-3 py-2 align-top; }
 }
+
+/* ---------- Grand homepage hero ---------- */
+/* 4 photos crossfade on a 28s loop with a slow Ken Burns zoom. */
+@keyframes hero-slide {
+  0%   { opacity: 0; transform: scale(1.02); }
+  4%   { opacity: 1; }
+  25%  { opacity: 1; }
+  32%  { opacity: 0; transform: scale(1.14); }
+  100% { opacity: 0; transform: scale(1.14); }
+}
+@utility hero-slide { opacity: 0; animation: hero-slide 28s linear infinite; will-change: opacity, transform; }
+/* Neon light beams — echoes the orange/blue light of the Restech key visual */
+@keyframes beam { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+@utility beam { animation: beam 6s ease-in-out infinite; }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@utility rise { animation: rise .9s cubic-bezier(.2,.7,.2,1) both; }
+@utility text-glow-gradient {
+  background: linear-gradient(90deg, #ffffff 0%, #f2a93b 45%, #e95a18 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide { animation: none; }
+  .hero-slide:first-child { opacity: 1; }
+  .beam, .rise { animation: none; }
+}

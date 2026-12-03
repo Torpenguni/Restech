@@ -22,63 +22,86 @@ const audience = [
   { t: "Business matching", icon: <><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" /></> },
 ];
 
+const heroSlides = [photos.hallOverview, photos.mainStage, photos.robotDemo, photos.vipWalk];
+
 // Homepage — 12 blocks. Testimonials return once real quotes exist (see Testimonials in Sections.tsx). Detail lives on inner pages; quick links and newsletter live in the footer.
 export default function Home() {
   return (
     <>
-      {/* 1. Hero — full-bleed kitchen photography, editorial headline, event facts card */}
-      <section className="grain relative overflow-hidden bg-ink text-white">
-        <img src={photos.hallOverview} alt="Restech show floor at IMPACT Muang Thong Thani" className="photo absolute inset-0 h-full w-full" fetchPriority="high" />
-        <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/80 to-ink/20" />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-transparent" />
-        <div className="container-x relative grid gap-8 pb-10 pt-8 md:gap-12 md:pb-20 md:pt-20 lg:grid-cols-12 lg:items-end">
+      {/* 1. Hero — full-screen, cinematic crossfade of real Restech photos, giant date lockup */}
+      <section className="grain relative flex min-h-[100svh] flex-col overflow-hidden bg-ink text-white">
+        <div className="absolute inset-0" aria-hidden="true">
+          {heroSlides.map((src, i) => (
+            <img key={src} src={src} alt="" className="hero-slide photo absolute inset-0 h-full w-full" style={{ animationDelay: `${i * 7}s` }} fetchPriority={i === 0 ? "high" : "low"} />
+          ))}
+        </div>
+        <div className="absolute inset-0 bg-ink/55" />
+        <div className="absolute inset-0 bg-[radial-gradient(60%_55%_at_15%_100%,rgb(233_90_24/0.45),transparent_70%),radial-gradient(45%_50%_at_95%_10%,rgb(6_5_255/0.35),transparent_70%)]" />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-ink/70" />
+        {/* neon beams */}
+        <div aria-hidden="true" className="beam pointer-events-none absolute -top-10 right-[14%] hidden h-[120%] w-[3px] rotate-[8deg] bg-gradient-to-b from-transparent via-[#4d6bff] to-transparent shadow-[0_0_40px_8px_rgb(6_5_255/0.6)] md:block" />
+        <div aria-hidden="true" className="beam pointer-events-none absolute -top-10 right-[18%] hidden h-[120%] w-[3px] rotate-[8deg] bg-gradient-to-b from-transparent via-brand to-transparent shadow-[0_0_40px_8px_rgb(233_90_24/0.6)] [animation-delay:3s] md:block" />
+
+        <div className="container-x relative grid flex-1 content-center gap-10 py-14 md:py-20 lg:grid-cols-12 lg:items-end lg:gap-12">
           <div className="lg:col-span-7">
-            <p className="eyebrow !text-saffron">International restaurant &amp; food-service trade expo</p>
-            <img src="/images/logo-2027.webp" alt={event.fullName} className="mt-6 hidden w-72 md:block" />
-            <h1 className="font-display mt-4 max-w-[15ch] text-[2rem] font-semibold leading-[1.1] sm:text-[2.75rem] md:mt-8 md:text-[3.25rem] lg:text-[3.5rem]">
-              The future of food service is served in <em className="text-saffron">Bangkok.</em>
+            <p className="rise eyebrow !text-saffron">Thailand&apos;s restaurant technology &amp; food-service expo</p>
+            <img src="/images/logo-2027.webp" alt={event.fullName} className="rise mt-6 w-[16rem] [animation-delay:.1s] sm:w-[20rem] md:mt-7 md:w-[24rem]" />
+            <h1 className="rise font-display mt-6 text-[2.6rem] font-semibold uppercase leading-[0.95] tracking-tight [animation-delay:.2s] sm:text-6xl md:mt-7 md:text-7xl xl:text-[5.5rem]">
+              <span className="text-glow-gradient">{event.theme}</span>
             </h1>
-            <p className="mt-4 max-w-xl text-[15px] text-white/75 md:mt-6 md:text-lg">
-              Three days, one floor, every system a restaurant runs on — kitchen equipment, ingredients and supply, POS and payments, delivery, franchise and the restaurant concepts shaping what&apos;s next.
+            <p className="rise mt-5 max-w-2xl text-[15px] text-white/80 [animation-delay:.3s] md:mt-6 md:text-lg">
+              Three days, one floor, every system a restaurant runs on — kitchen equipment, ingredients, POS and payments, delivery, franchise and the restaurants of the future.
             </p>
-            <div className="mt-6 md:mt-9"><TripleCta center={false} /></div>
+            <div className="rise mt-8 grid grid-cols-1 gap-3 [animation-delay:.5s] sm:flex sm:flex-wrap md:mt-10">
+              <Link href={cta.register.href} className="btn-primary px-8 py-4 text-base uppercase shadow-[0_10px_40px_-10px_rgb(233_90_24/0.9)]">Get your free trade pass</Link>
+              <Link href={cta.bookStand.href} className="btn-light px-8 py-4 text-base uppercase">Book a stand</Link>
+              <Link href={cta.brochure.href} className="btn-ghost px-8 py-4 text-base uppercase">Brochure ↓</Link>
+            </div>
           </div>
 
-          <aside className="rounded-2xl border border-white/15 bg-white/[0.07] p-5 backdrop-blur-md md:rounded-3xl md:p-8 lg:col-span-5 lg:max-w-md lg:justify-self-end">
-            <dl className="grid grid-cols-2 gap-x-6 gap-y-3 text-sm md:gap-y-5">
-              <div className="col-span-2">
-                <dt className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/50">Dates</dt>
-                <dd className="font-display mt-1 text-xl md:text-2xl">{event.dateLabel}</dd>
+          {/* Giant date lockup */}
+          <div className="rise [animation-delay:.4s] lg:col-span-5 lg:justify-self-end">
+            <div className="rounded-3xl border border-white/15 bg-white/[0.06] p-6 backdrop-blur-md md:p-8">
+              <div className="flex flex-wrap items-end gap-x-4 gap-y-3">
+                <span className="font-display whitespace-nowrap text-[4.5rem] font-semibold leading-[0.8] tabular-nums md:text-[6rem] xl:text-[6.75rem]">26–28</span>
+                <span className="pb-1 text-sm font-semibold uppercase leading-tight tracking-[0.2em] md:text-lg">August <span className="text-saffron">2027</span></span>
               </div>
-              <div className="col-span-2">
-                <dt className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/50">Venue</dt>
-                <dd className="mt-1">{event.venue}, {event.city}, Thailand</dd>
-              </div>
-              <div>
-                <dt className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/50">Opening hours</dt>
-                <dd className="mt-1">{event.hours}</dd>
-              </div>
-              <div>
-                <dt className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/50">Admission</dt>
-                <dd className="mt-1">Trade visitors only</dd>
-              </div>
-            </dl>
-            <Link href={cta.register.href} className="btn-primary mt-5 hidden w-full uppercase md:mt-7 md:flex">Get your free trade pass</Link>
-          </aside>
+              <div className="my-5 h-px bg-gradient-to-r from-brand via-saffron to-transparent md:my-6" />
+              <p className="text-sm uppercase leading-relaxed tracking-[0.18em] text-white/85 md:text-base">IMPACT Exhibition Center<br />Muang Thong Thani · Bangkok</p>
+              <p className="mt-4 text-xs uppercase tracking-[0.2em] text-white/55">Free entry for trade visitors</p>
+            </div>
+          </div>
         </div>
-      </section>
 
-      {/* 2. Countdown bar — compact glass tiles on dark, continues the hero */}
-      <section className="border-t border-white/10 bg-ink text-white">
-        <div className="container-x flex flex-col items-center justify-between gap-3 py-4 text-center md:flex-row md:gap-4 md:py-6 md:text-left">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/70">Countdown to {event.edition}</p>
-          <Countdown date={event.startDate} />
-          <p className="hidden text-sm text-white/60 md:block">Opening hours: {event.hours}</p>
+        {/* Countdown strip, part of the hero */}
+        <div className="relative border-t border-white/10 bg-ink/60 backdrop-blur-md">
+          <div className="container-x flex flex-col items-center justify-between gap-3 py-4 text-center md:flex-row md:py-5 md:text-left">
+            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-white/70">Countdown to {event.edition}</p>
+            <Countdown date={event.startDate} />
+            <p className="hidden text-xs uppercase tracking-[0.2em] text-white/60 md:block">Opening hours: {event.hours}</p>
+          </div>
         </div>
       </section>
 
       {/* 3. Sector ticker */}
       <SectorTicker />
+
+      {/* 3b. By the numbers — oversized numerals */}
+      <section className="relative overflow-hidden bg-navy text-white">
+        <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(50%_80%_at_0%_50%,rgb(233_90_24/0.25),transparent_70%),radial-gradient(40%_80%_at_100%_50%,rgb(6_5_255/0.25),transparent_70%)]" />
+        <div className="container-x relative py-12 md:py-20">
+          <p className="eyebrow text-center !text-saffron">{event.edition} by the numbers</p>
+          <dl className="mt-8 grid grid-cols-2 gap-y-10 md:mt-12 md:grid-cols-4">
+            {stats.map((s) => (
+              <div key={s.label} className="px-2 text-center md:border-l md:border-white/10 md:first:border-l-0">
+                <dd className="font-display text-[2.75rem] font-semibold leading-none tabular-nums sm:text-6xl lg:text-7xl"><span className="text-glow-gradient">{s.value}</span></dd>
+                <dt className="mt-3 text-[11px] font-semibold uppercase tracking-[0.25em] text-white/60 md:text-xs">{s.label}</dt>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-8 text-center text-[11px] text-white/40">*Projected figures</p>
+        </div>
+      </section>
 
       {/* 4. About + by the numbers + food mosaic */}
       <section className="section-y">
@@ -89,16 +112,7 @@ export default function Home() {
             <p className="mt-4 text-[15px] text-ink/65 md:mt-6 md:text-lg">
               {event.name} brings restaurant owners, chain and hotel F&amp;B operators, franchise groups and food-service buyers together with the suppliers behind the modern restaurant — from the kitchen pass to the cloud.
             </p>
-            <dl className="mt-6 grid grid-cols-4 divide-x divide-line border-y border-line py-4 md:mt-8 md:py-5">
-              {stats.map((s) => (
-                <div key={s.label} className="px-2 text-center first:pl-0">
-                  <dd className="text-lg font-semibold sm:text-2xl md:text-3xl">{s.value}</dd>
-                  <dt className="mt-1 text-[9px] font-semibold uppercase tracking-[0.1em] text-ink/50 md:text-[11px] md:tracking-[0.15em]">{s.label}</dt>
-                </div>
-              ))}
-            </dl>
-            <p className="mt-2 text-[11px] text-ink/40">*Projected figures</p>
-            <div className="mt-5 flex flex-wrap gap-3 md:mt-6">
+            <div className="mt-6 flex flex-wrap gap-3 md:mt-8">
               <Link href="/about-restech" className="btn bg-ink text-white uppercase hover:bg-navy">About the show</Link>
               <Link href="/why-visit" className="btn-outline uppercase">Why visit</Link>
             </div>
@@ -148,6 +162,19 @@ export default function Home() {
             <Link href="/show-segments" className="btn-outline mt-5 hidden uppercase md:mt-6 lg:inline-flex">Explore all sectors</Link>
           </div>
           <SegmentIcons />
+        </div>
+      </section>
+
+      {/* 6b. Full-bleed statement */}
+      <section className="relative flex min-h-[70vh] items-end overflow-hidden bg-ink text-white md:min-h-[85vh]">
+        <img src={photos.stageCrowd} alt="Crowds at the entrance to Restech at IMPACT Muang Thong Thani" className="photo absolute inset-0 h-full w-full" loading="lazy" />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent" />
+        <div className="container-x relative pb-12 md:pb-20">
+          <p className="eyebrow !text-saffron">One floor · Three days</p>
+          <p className="font-display mt-4 max-w-4xl text-4xl font-semibold leading-[1.05] md:text-6xl lg:text-7xl">
+            Where Thailand&apos;s restaurant industry <span className="text-glow-gradient">meets what&apos;s next.</span>
+          </p>
+          <Link href={cta.register.href} className="btn-primary mt-8 px-9 py-4 text-base uppercase">Register free</Link>
         </div>
       </section>
 
@@ -235,15 +262,17 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 14. Final call to action — footer (quick links, newsletter) follows */}
+      {/* 14. Final call to action — giant date lockup */}
       <section className="relative overflow-hidden bg-ink text-white">
-        <img src={photos.stageCrowd} alt="" className="photo absolute inset-0 h-full w-full opacity-40" loading="lazy" />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/60 to-ink/30" />
-        <div className="container-x relative flex flex-col items-center py-12 text-center md:py-20">
-          <p className="eyebrow !text-saffron">{event.dateLabel} · {event.city}</p>
-          <h2 className="font-display mt-3 text-[1.75rem] font-semibold md:mt-4 md:text-5xl">Be part of <em className="text-saffron">{event.edition}</em></h2>
-          <p className="mt-5 max-w-xl text-white/75">{event.theme} — limited stands available in each zone.</p>
-          <div className="mt-7 w-full md:mt-10 md:w-auto"><TripleCta /></div>
+        <img src={photos.hallOverview} alt="" className="photo absolute inset-0 h-full w-full opacity-30" loading="lazy" />
+        <div className="absolute inset-0 bg-[radial-gradient(60%_70%_at_50%_120%,rgb(233_90_24/0.5),transparent_70%)]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-ink via-ink/70 to-ink/40" />
+        <div className="container-x relative flex flex-col items-center py-16 text-center md:py-28">
+          <p className="eyebrow !text-saffron">Be part of {event.edition}</p>
+          <p className="font-display mt-4 text-[3.5rem] font-semibold leading-none tabular-nums sm:text-7xl md:text-[9rem]"><span className="text-glow-gradient">26–28.08</span></p>
+          <p className="font-display mt-2 text-2xl font-semibold tracking-[0.3em] md:text-4xl">2027</p>
+          <p className="mt-6 max-w-xl text-white/75">{event.venue} · {event.theme}</p>
+          <div className="mt-8 w-full md:mt-12 md:w-auto"><TripleCta /></div>
         </div>
       </section>
     </>
