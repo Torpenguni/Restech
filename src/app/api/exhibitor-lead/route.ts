@@ -1,5 +1,5 @@
 import { consentFields, handleInsert } from "@/lib/api";
-import { participation, segmentNames, standSizes } from "@/lib/options";
+import { exhibitGoals, participation, segmentNames, standSizes } from "@/lib/options";
 
 export async function POST(req: Request) {
   return handleInsert(
@@ -18,10 +18,15 @@ export async function POST(req: Request) {
       participation: { required: true, oneOf: participation },
       stand_size: { oneOf: standSizes },
       products: { required: true, max: 2000 },
+      messaging_id: { max: 80 },
+      booth_interest: { max: 40 },
       utm_source: { max: 120 },
       utm_medium: { max: 120 },
       utm_campaign: { max: 120 },
     },
-    consentFields,
+    (body) => ({
+      ...consentFields(body),
+      goals: Array.isArray(body.goals) ? body.goals.filter((g): g is string => typeof g === "string" && (exhibitGoals as readonly string[]).includes(g)) : [],
+    }),
   );
 }

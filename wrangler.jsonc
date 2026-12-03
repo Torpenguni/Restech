@@ -1,0 +1,19 @@
+// Cloudflare Workers config for the Restech site (Next.js via OpenNext).
+// Deploy:  npm run deploy        Preview locally on the Workers runtime:  npm run preview
+// Secrets (set once, never commit):
+//   npx wrangler secret put SUPABASE_SERVICE_ROLE_KEY
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "restech-web",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "observability": { "enabled": true },
+  "vars": {
+    "NEXT_PUBLIC_SITE_URL": "https://www.restechexpo.com",
+    "SUPABASE_URL": "https://YOUR-PROJECT.supabase.co"
+  }
+  // Production domain: add a route/custom domain for www.restechexpo.com in the Cloudflare dashboard
+  // only when the new site is ready to replace the Odoo site (see PRD section 13 — migration).
+}

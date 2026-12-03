@@ -73,7 +73,7 @@ export default function Home() {
         <div className="container-x flex flex-col items-center justify-between gap-3 py-4 text-center md:flex-row md:gap-4 md:py-6 md:text-left">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/70">Countdown to {event.edition}</p>
           <Countdown date={event.startDate} />
-          <p className="hidden text-sm text-white/60 md:block">Opening hours: {event.hours} (Bangkok time)</p>
+          <p className="hidden text-sm text-white/60 md:block">Opening hours: {event.hours}</p>
         </div>
       </section>
 

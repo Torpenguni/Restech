@@ -6,3 +6,5 @@ export const jobFunctions = ["Owner / C-level", "Operations", "IT / Technology",
 export const segmentNames = segments.map((s) => s.name);
 export const participation = ["Stand / Booth", "Startup Alley", "Sponsorship", "Speaking", "Not sure yet"] as const;
 export const standSizes = ["9 sqm", "18 sqm", "36 sqm", "54 sqm+", "Not sure"] as const;
+
+export const exhibitGoals = ["Find restaurant customers", "Find distributors / dealers", "Launch a new brand or product", "Sell franchises", "Find investors"] as const;

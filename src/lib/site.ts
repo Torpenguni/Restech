@@ -8,10 +8,14 @@ export const event = {
   fullName: "Restech – Restaurant Technology Expo 2027",
   theme: "Step Into The Future",
   tagline: "Restaurant Technology Expo — Technology and Management Exhibition for Restaurant Businesses",
-  startDate: "2027-08-27T09:30:00+07:00", // TODO: confirm 2027 dates
-  dateLabel: "27–29 August 2027",
-  hours: "09:30–19:00", // TODO: site shows both 19:00 and 19:30 — confirm
-  venue: "IMPACT Muang Thong Thani, Exhibition Hall 5–6", // TODO: confirm 2027 venue
+  startDate: "2027-08-26T09:30:00+07:00", // confirmed: 26–28 Aug 2027 (opening time TBC)
+  endDate: "2027-08-28T19:00:00+07:00", // TODO: confirm closing time
+  dateLabel: "26–28 August 2027",
+  dateLabelTh: "26–28 สิงหาคม 2570",
+  hours: "To be announced", // TODO: confirm 2027 opening hours (2026 ran 09:30–19:30)
+  venue: "IMPACT Exhibition Center, Muang Thong Thani", // confirmed venue; TODO: add hall number when confirmed
+  venueTh: "อิมแพ็ค เมืองทองธานี",
+  venueAddress: { street: "47/569-576 Popular 3 Rd, Ban Mai", locality: "Pak Kret", region: "Nonthaburi", postalCode: "11120", country: "TH" },
   city: "Bangkok",
   organiser: "Penguin X Co., Ltd.",
   address: "8/299, 8/300 Room 205, L1 (Tops side), The Lighthouse Building, Charoen Nakhon Rd, Khlong Ton Sai, Khlong San, Bangkok 10600",
@@ -63,7 +67,7 @@ export const cta = {
   mailingList: { label: "Join Mailing List", href: "/join-mailing-list" },
   sponsor: { label: "Advertising & Sponsorship", href: "/advertising-sponsorship" },
   speaker: { label: "Be a Speaker", href: "/be-a-speaker" },
-  exhibitorList: { label: "Exhibitor List", href: "/exhibitor-list" },
+  exhibitorList: { label: "Exhibitor List", href: "/exhibitors" },
   businessMatching: { label: "Apply for Business Matching", href: "/business-matching" },
 } satisfies Record<string, NavLink>;
 
@@ -95,7 +99,7 @@ export const nav: NavItem[] = [
       {
         title: "Show Information",
         links: [
-          { label: "Exhibitor List", href: "/exhibitor-list" },
+          { label: "Exhibitor List", href: "/exhibitors" },
           { label: "Show Segments", href: "/show-segments" },
           { label: "Sponsors", href: "/sponsors" },
           { label: "Supporting Organisations", href: "/supporting-organisations" },
@@ -174,6 +178,7 @@ export const nav: NavItem[] = [
         links: [
           { label: "Exhibit with Us", href: "/exhibit-with-us" },
           { label: "Book a Stand", href: "/book-a-stand" },
+          { label: "Japan Pavilion", href: "/japan-pavilion" },
         ],
       },
       {
@@ -191,10 +196,13 @@ export const nav: NavItem[] = [
     label: "Media Centre",
     groups: [
       {
-        title: "Editorials",
+        title: "Restech Insights",
+        href: "/insights",
         links: [
-          { label: "Restech Insider", href: "/restech-insider" },
-          { label: "Blog", href: "/blog" },
+          { label: "News", href: "/insights/news" },
+          { label: "Buyer's Guides", href: "/insights/guides" },
+          { label: "Case Studies", href: "/insights/case-studies" },
+          { label: "Market Reports", href: "/insights/reports" },
           { label: "Glossary", href: "/glossary" },
         ],
       },
@@ -294,7 +302,7 @@ export const credibility = [
 ];
 
 export const faqs = [
-  { q: "What is Restech 2027?", a: "Restech – Restaurant Technology Expo 2027 is a technology and management exhibition for restaurant businesses, held 27–29 August 2027 at IMPACT Muang Thong Thani, Hall 5–6." },
+  { q: "What is Restech 2027?", a: "Restech – Restaurant Technology Expo 2027 is a technology and management exhibition for restaurant businesses, held 26–28 August 2027 at IMPACT Exhibition Center, Muang Thong Thani." },
   { q: "Who attends Restech?", a: "Restaurant owners, chain operators, franchise groups, hotel F&B leaders, and heads of operations, IT, finance, marketing and procurement." },
   { q: "What types of suppliers can visitors meet?", a: "POS and payments, ordering and delivery, kitchen automation, CRM and loyalty, supply chain, AI and data, workforce and food-safety technology providers." },
   { q: "Can local technology companies and startups exhibit?", a: "Yes. Local and international companies can book a stand, and early-stage companies can apply for Startup Alley." },
@@ -307,7 +315,7 @@ export const quickLinks: NavLink[] = [
   { label: "Advertising & Sponsorship", href: "/advertising-sponsorship" },
   { label: "Download Brochure", href: "/join-mailing-list" },
   { label: "Contact Us", href: "/contact-us" },
-  { label: "Site Map", href: "/sitemap" },
+  { label: "Site Map", href: "/site-map" },
 ];
 
 export const social: NavLink[] = [

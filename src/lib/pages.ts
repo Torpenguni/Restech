@@ -22,7 +22,7 @@ const p = (eyebrow: string, title: string, intro: string, sections: InfoPage["se
 export const infoPages: Record<string, InfoPage> = {
   // The Event — Overview
   "about-restech": p("The Event", "About Restech", "Restech – Restaurant Technology Expo 2027: Step Into The Future. A technology and management exhibition for restaurant businesses.", [
-    { heading: "Date & venue", body: "27–29 August 2027, 09:30–19:00, IMPACT Muang Thong Thani, Exhibition Hall 5–6." },
+    { heading: "Date & venue", body: "26–28 August 2027 at IMPACT Exhibition Center, Muang Thong Thani. Hall and opening hours will be announced." },
     { heading: "Who exhibits", body: "Restaurant technology · Kitchen equipment · IT marketing technology · Services and suppliers for restaurants · Finance and financial technology · Franchise businesses." },
     { heading: "Who visits", body: "More than 10,000 visitors: restaurant and café owners, restaurant chains and hotel businesses, technology and innovation enthusiasts, and general attendees." },
     { heading: "Organiser", body: "Penguin X Co., Ltd. — 8/299, 8/300 Room 205, L1 (Tops side), The Lighthouse Building, Charoen Nakhon Rd, Khlong Ton Sai, Khlong San, Bangkok 10600." },
@@ -37,9 +37,6 @@ export const infoPages: Record<string, InfoPage> = {
   ]),
 
   // The Event — Show Information
-  "exhibitor-list": p("Show Information", "Exhibitor List", "The exhibitor directory will be published as stands are confirmed.", [
-    { heading: "Coming soon", body: "Want to be on this list? Book a stand today." },
-  ], { cta: "exhibit" }),
   sponsors: p("Show Information", "Sponsors", "The partners making Restech possible.", [
     { heading: "Sponsor line-up", body: "Sponsors will be announced soon. Packages are available now." },
   ], { cta: "exhibit" }),
@@ -130,12 +127,6 @@ export const infoPages: Record<string, InfoPage> = {
   ]),
 
   // Media Centre
-  "restech-insider": p("Editorials", "Restech Insider", "Industry news and analysis on restaurant technology.", [
-    { heading: "Coming soon", body: "Join the mailing list to get new articles first." },
-  ]),
-  blog: p("Editorials", "Blog", "Stories, guides and case studies from the restaurant tech community.", [
-    { heading: "Coming soon", body: "Join the mailing list to get new posts first." },
-  ]),
   glossary: p("Editorials", "Glossary", "Restaurant technology terms, explained.", [
     { heading: "KDS", body: "Kitchen Display System — screens that replace paper tickets in the kitchen." },
     { heading: "CDP", body: "Customer Data Platform — unifies customer data across channels for marketing." },

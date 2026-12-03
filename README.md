@@ -1,6 +1,29 @@
 # Restech — Event Website
 
-Next.js (App Router) + Tailwind CSS v4 + Supabase.
+Next.js (App Router) + Tailwind CSS v4 + Supabase, deployed on **Cloudflare Workers** (OpenNext).
+Spec: "PRD — Restech Expo Platform" (Claude Docs). This repo is Release 1 (event site + lead form + directory + media hub).
+
+## Deploy (Cloudflare)
+```bash
+npm run preview                                   # build + run on the Workers runtime locally
+npx wrangler secret put SUPABASE_SERVICE_ROLE_KEY # once
+npm run deploy                                    # build + deploy to Cloudflare
+```
+Set `SUPABASE_URL` in `wrangler.jsonc` (vars). Before pointing www.restechexpo.com at the Worker:
+check Cloudflare → Security → Bots so AI crawlers are not blocked (see `src/app/robots.ts`).
+
+## Release 1 additions
+| Area | Routes | Data |
+|---|---|---|
+| Exhibitor directory | `/exhibitors`, `/exhibitors/category/[slug]`, `/exhibitors/[slug]`, `/products/[slug]` | `organizations`, `event_exhibitors`, `products` |
+| RFQ (request a quote) | form on exhibitor/product pages → `POST /api/rfq` | `rfq_inquiries` |
+| Media hub | `/insights`, `/insights/[pillar]`, `/insights/[pillar]/[slug]` | `articles`, `authors` |
+| Japan Pavilion | `/japan-pavilion` (EN + JA) | — |
+| SEO / AI search | `/sitemap.xml`, `/robots.txt`, `/llms.txt`, JSON-LD (Organization, WebSite, ExhibitionEvent, BreadcrumbList, Product, Article, FAQPage) | — |
+| Odoo URL redirects | `next.config.ts` | — |
+
+Run `supabase/migrations/0002_directory_media.sql` after `0001`. Directory and article rows are entered
+in the back office (PenguinX Event); only `published` rows appear on the site.
 
 The information architecture follows a standard trade-show pattern (5-section mega menu,
 dual Register / Book-a-Stand CTAs, gated brochure). All copy, branding and design are original.

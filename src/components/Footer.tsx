@@ -31,7 +31,7 @@ export default function Footer() {
         {/* Register Now */}
         <div>
           <p className="mb-3 text-xs font-bold uppercase tracking-widest text-white/50">{event.edition}</p>
-          <p className="text-sm text-white/70">{event.dateLabel} · {event.hours}<br />{event.venue}</p>
+          <p className="text-sm text-white/70">{event.dateLabel}<br />{event.venue}</p>
           <Link href="/plan-your-visit" className="mt-4 inline-block text-sm font-semibold text-saffron hover:underline">Plan your trip →</Link>
         </div>
         {/* Newsletter */}
@@ -57,7 +57,7 @@ export default function Footer() {
           <span>© {new Date().getFullYear()} {event.organiser} All rights reserved.</span>
           <span className="flex gap-4">
             <Link href="/privacy-policy" className="py-2 hover:text-white">Privacy Policy</Link>
-            <Link href="/sitemap" className="py-2 hover:text-white">Site Map</Link>
+            <Link href="/site-map" className="py-2 hover:text-white">Site Map</Link>
           </span>
         </div>
       </div>
