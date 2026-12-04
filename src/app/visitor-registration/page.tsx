@@ -1,8 +1,9 @@
+import { pageMeta } from "@/lib/seo";
 import VisitorForm from "@/components/forms/VisitorForm";
 import { PageHero } from "@/components/Sections";
 import { event } from "@/lib/site";
 
-export const metadata = { title: "Visitor Registration" };
+export const metadata = pageMeta({ path: "/visitor-registration", title: "Visitor Registration — Free Trade Pass", description: "Register free for Restech 2027, Thailand's restaurant technology expo, 26–28 August 2027 at IMPACT Exhibition Center, Muang Thong Thani. Get your QR badge by email." });
 
 export default function Register() {
   return (

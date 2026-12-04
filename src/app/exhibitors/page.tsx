@@ -9,9 +9,10 @@ import { photos } from "@/lib/site";
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: `Exhibitor List — Restaurant Suppliers at Restech ${CURRENT_YEAR}`,
+  title: "Exhibitor List — Restaurant Suppliers",
   description: "Find restaurant technology, kitchen equipment, ingredient and packaging suppliers exhibiting at Restech, Thailand's restaurant technology expo.",
   alternates: { canonical: "/exhibitors" },
+  robots: { index: true, follow: true },
 };
 
 export default async function ExhibitorsPage() {

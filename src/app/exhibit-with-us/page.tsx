@@ -1,8 +1,9 @@
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { CardGrid, CtaBand, PageHero, SectionHead } from "@/components/Sections";
 import { cta, whyExhibit } from "@/lib/site";
 
-export const metadata = { title: "Exhibit with Us" };
+export const metadata = pageMeta({ path: "/exhibit-with-us", title: "Exhibit with Us", description: "Exhibit at Restech 2027 and meet restaurant owners, chain buyers and hotel F&B teams. Stand options, sponsorship packages and the Japan Pavilion." });
 
 const steps = [
   { title: "Enquire", desc: "Submit the Book a Stand form with your segment and goals." },

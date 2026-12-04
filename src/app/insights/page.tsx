@@ -7,7 +7,7 @@ import { photos } from "@/lib/site";
 export const revalidate = 600;
 
 export const metadata: Metadata = {
-  title: "Restech Insights — Restaurant Technology, Equipment & Ingredient News",
+  title: "Insights — Restaurant Tech, Equipment & Ingredient News",
   description: "News, buyer's guides, case studies and market reports for restaurant owners: POS, kitchen equipment, ingredients, packaging and more.",
   alternates: { canonical: "/insights" },
 };

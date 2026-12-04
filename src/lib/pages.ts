@@ -145,3 +145,14 @@ export const infoPages: Record<string, InfoPage> = {
     { heading: "Your rights", body: "You may request access, correction or deletion of your data at any time. TODO: legal review." },
   ]),
 };
+
+/** Words of publicly visible content (TODO sections are hidden). */
+export function visibleWords(slug: string): number {
+  const pg = infoPages[slug];
+  if (!pg) return 0;
+  const text = [pg.intro, ...pg.sections.filter((s) => !s.body.trim().startsWith("TODO")).flatMap((s) => [s.heading, s.body]), ...(pg.children ?? []).flatMap((c) => [c.title, c.desc])].join(" ");
+  return text.split(/\s+/).filter(Boolean).length;
+}
+/** Pages below this stay out of Google (noindex + not in sitemap) until their content is written. */
+export const MIN_INDEX_WORDS = 150;
+export const isIndexable = (slug: string) => visibleWords(slug) >= MIN_INDEX_WORDS;

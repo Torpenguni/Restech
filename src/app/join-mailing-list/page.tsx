@@ -1,7 +1,8 @@
+import { pageMeta } from "@/lib/seo";
 import BrochureForm from "@/components/forms/BrochureForm";
 import { PageHero } from "@/components/Sections";
 
-export const metadata = { title: "Join Mailing List & Download Brochure" };
+export const metadata = pageMeta({ path: "/join-mailing-list", title: "Mailing List & Brochure", description: "Join the Restech mailing list for show news and download the Restech 2027 brochure." });
 
 export default function JoinMailingList() {
   return (

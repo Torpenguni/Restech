@@ -6,7 +6,7 @@ import { breadcrumbLd } from "@/lib/schema";
 import { event, photos } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Japan Pavilion — Japanese Food-Service Equipment & Products at Restech 2027",
+  title: "Japan Pavilion — Japanese Food-Service Equipment",
   description: "A dedicated pavilion for Japanese kitchen equipment, ingredients and restaurant technology, facing Thai restaurant owners and chain buyers. 日本企業向けパビリオン。",
   alternates: { canonical: "/japan-pavilion" },
 };

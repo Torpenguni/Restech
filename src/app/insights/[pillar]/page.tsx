@@ -5,6 +5,7 @@ import { ArticleList, EmptyInsights, PillarNav } from "@/components/ArticleList"
 import JsonLd from "@/components/JsonLd";
 import { listArticles, pillarBySlug, pillars } from "@/lib/insights";
 import { breadcrumbLd } from "@/lib/schema";
+import { pageMeta } from "@/lib/seo";
 
 export const revalidate = 600;
 export const dynamicParams = false;
@@ -12,7 +13,9 @@ export const generateStaticParams = () => pillars.map((p) => ({ pillar: p.slug }
 
 export async function generateMetadata({ params }: { params: Promise<{ pillar: string }> }): Promise<Metadata> {
   const p = pillarBySlug((await params).pillar);
-  return p ? { title: `${p.name} — Restech Insights`, description: p.intro, alternates: { canonical: `/insights/${p.slug}` } } : {};
+  if (!p) return {};
+  const count = (await listArticles({ pillar: p.slug, limit: 1 })).length;
+  return pageMeta({ path: `/insights/${p.slug}`, title: `${p.name} — Restech Insights`, description: p.intro, noindex: count === 0 });
 }
 
 export default async function PillarPage({ params }: { params: Promise<{ pillar: string }> }) {

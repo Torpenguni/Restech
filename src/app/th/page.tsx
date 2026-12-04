@@ -1,7 +1,13 @@
 import Link from "next/link";
+import { pageMeta, homeLanguages } from "@/lib/seo";
 import { cta, event } from "@/lib/site";
 
-export const metadata = { title: "ภาษาไทย" };
+export const metadata = pageMeta({
+  path: "/th",
+  title: { absolute: "Restech 2027 งานแสดงเทคโนโลยีและอุปกรณ์ร้านอาหาร | 26–28 ส.ค. 2570 อิมแพ็ค" },
+  description: "Restech 2027 งานแสดงสินค้าเทคโนโลยี อุปกรณ์ครัว วัตถุดิบ และบริการสำหรับธุรกิจร้านอาหาร 26–28 สิงหาคม 2570 ที่อิมแพ็ค เมืองทองธานี ลงทะเบียนเข้าชมฟรีสำหรับผู้ประกอบการ",
+  languages: homeLanguages,
+});
 
 // Thai landing page (FHA has a Chinese-language home at /cn-home). TODO: full Thai translation.
 export default function ThaiHome() {

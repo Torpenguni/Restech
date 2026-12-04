@@ -1,8 +1,9 @@
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { CardGrid, CtaBand, PageHero, SectionHead } from "@/components/Sections";
 import { cta, event, photos, stats, whyVisit } from "@/lib/site";
 
-export const metadata = { title: "Why Visit" };
+export const metadata = pageMeta({ path: "/why-visit", title: "Why Visit", description: "Why visit Restech 2027: meet restaurant technology, kitchen equipment, ingredient and packaging suppliers in one place. Free entry for trade visitors, 26–28 August 2027 at IMPACT." });
 
 const tips = [
   { title: "Plan your meetings", desc: "Shortlist the exhibitors and segments that match your priorities." },

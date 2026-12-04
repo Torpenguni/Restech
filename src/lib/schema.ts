@@ -1,4 +1,4 @@
-import { event, social } from "./site";
+import { event, faqs, social } from "./site";
 
 export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.restechexpo.com").replace(/\/$/, "");
 export const abs = (path: string) => (path.startsWith("http") ? path : `${siteUrl}${path}`);
@@ -61,3 +61,9 @@ export const breadcrumbLd = (items: { name: string; path: string }[]) => ({
   "@type": "BreadcrumbList",
   itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.name, item: abs(it.path) })),
 });
+
+export const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+};

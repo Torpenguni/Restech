@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CtaBand, PageHero } from "@/components/Sections";
+import { pageMeta } from "@/lib/seo";
 import { cta, segmentGroups } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -13,7 +14,9 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  return { title: all.find((s) => s.slug === slug)?.name };
+  const seg = all.find((s) => s.slug === slug);
+  if (!seg) return {};
+  return pageMeta({ path: `/segments/${slug}`, title: `${seg.name} Zone`, description: `${seg.name} zone at Restech 2027: ${seg.desc} 26–28 August 2027, IMPACT Exhibition Center.` });
 }
 
 export default async function SegmentPage({ params }: { params: Promise<{ slug: string }> }) {

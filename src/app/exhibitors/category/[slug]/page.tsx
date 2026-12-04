@@ -7,6 +7,7 @@ import JsonLd from "@/components/JsonLd";
 import { categories, categoryBySlug, listExhibitors } from "@/lib/directory";
 import { listArticles } from "@/lib/insights";
 import { abs, breadcrumbLd } from "@/lib/schema";
+import { pageMeta } from "@/lib/seo";
 
 export const revalidate = 3600;
 export const dynamicParams = false;
@@ -15,11 +16,13 @@ export const generateStaticParams = () => categories.map((c) => ({ slug: c.slug 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const c = categoryBySlug((await params).slug);
   if (!c) return {};
-  return {
+  const count = (await listExhibitors({ category: c.slug })).length;
+  return pageMeta({
+    path: `/exhibitors/category/${c.slug}`,
     title: `${c.name} Suppliers for Restaurants in Thailand`,
     description: `${c.intro} Meet ${c.name} suppliers at Restech, Thailand's restaurant technology expo.`,
-    alternates: { canonical: `/exhibitors/category/${c.slug}` },
-  };
+    noindex: count === 0, // an empty category page is thin content
+  });
 }
 
 export default async function CategoryPage({ params }: { params: Promise<{ slug: string }> }) {

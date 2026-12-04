@@ -1,6 +1,7 @@
+import { pageMeta } from "@/lib/seo";
 import { CtaBand, PageHero, SegmentGrid } from "@/components/Sections";
 
-export const metadata = { title: "Show Segments" };
+export const metadata = pageMeta({ path: "/show-segments", title: "Show Zones", description: "Restech show zones: restaurant management technology, marketing, financial systems, kitchen equipment, suppliers, franchise and future restaurant models." });
 
 export default function ShowSegments() {
   return (

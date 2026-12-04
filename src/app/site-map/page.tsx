@@ -1,8 +1,9 @@
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { PageHero } from "@/components/Sections";
 import { quickLinks, nav } from "@/lib/site";
 
-export const metadata = { title: "Site Map" };
+export const metadata = pageMeta({ path: "/site-map", title: "Site Map", description: "Every page on restechexpo.com: the event, visitor and exhibitor information, the exhibitor directory and Restech Insights." });
 
 export default function SiteMap() {
   return (

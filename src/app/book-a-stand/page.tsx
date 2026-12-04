@@ -1,8 +1,9 @@
+import { pageMeta } from "@/lib/seo";
 import { Suspense } from "react";
 import ExhibitorForm from "@/components/forms/ExhibitorForm";
 import { PageHero } from "@/components/Sections";
 
-export const metadata = { title: "Book a Stand" };
+export const metadata = pageMeta({ path: "/book-a-stand", title: "Book a Stand", description: "Enquire about a stand at Restech 2027. Tell us about your products and preferred stand size and our team will send options and the floor plan." });
 
 export default function BookAStand() {
   return (

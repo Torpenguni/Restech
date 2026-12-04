@@ -1,8 +1,9 @@
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { PageHero } from "@/components/Sections";
 import { cta, event } from "@/lib/site";
 
-export const metadata = { title: "Contact Us" };
+export const metadata = pageMeta({ path: "/contact-us", title: "Contact Us", description: "Contact the Restech 2027 team at Penguin X for visitor, exhibitor, sponsorship and media enquiries." });
 
 const teams = [
   { title: "Exhibiting & Sponsorship", desc: "Stands, packages and pricing.", link: cta.bookStand },

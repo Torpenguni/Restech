@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { CardGrid, CtaBand, PageHero } from "@/components/Sections";
-import { infoPages } from "@/lib/pages";
+import { infoPages, isIndexable } from "@/lib/pages";
+import { pageMeta } from "@/lib/seo";
 
 export const dynamicParams = false;
 
@@ -10,7 +11,9 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  return { title: infoPages[slug]?.title };
+  const pg = infoPages[slug];
+  if (!pg) return {};
+  return pageMeta({ path: `/${slug}`, title: pg.title, description: pg.intro, noindex: !isIndexable(slug) });
 }
 
 export default async function InfoPage({ params }: { params: Promise<{ slug: string }> }) {
