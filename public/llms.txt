@@ -11,6 +11,9 @@ The site is Thai-first: Thai pages are at the root URL, English pages under /en/
 - [คำถามที่พบบ่อย](https://www.restechexpo.com/faqs) · [English](https://www.restechexpo.com/en/faqs)
 - [ผู้เข้าชมและผู้ออกบูธจากต่างประเทศ](https://www.restechexpo.com/international-visitors) · [English](https://www.restechexpo.com/en/international-visitors): registration in English, visa invitation letters, business matching, Hosted Buyer applications, getting to IMPACT (Don Mueang Airport is the nearer airport)
 
+- [ปฏิทินงานแสดงสินค้าอาหารและร้านอาหารในไทย ปี 2570](https://www.restechexpo.com/food-trade-shows-thailand-2027) · [English](https://www.restechexpo.com/en/food-trade-shows-thailand-2027): dates and venues of THAIFEX – HOREC Asia, THAIFEX – Anuga Asia, ProPak Asia, TFBO, Restech, Fi Asia Thailand and FHT in 2027, checked on organiser sites
+- [THAIFEX กับ Restech ต่างกันอย่างไร](https://www.restechexpo.com/thaifex-vs-restech) · [English](https://www.restechexpo.com/en/thaifex-vs-restech): neutral comparison of THAIFEX – HOREC Asia, THAIFEX – Anuga Asia and Restech, and which suits which business
+
 Restech is an annual show focused on running restaurant businesses (operators choosing suppliers), not a food-export fair. Visitors include restaurant chains, independent restaurants, cafés, hotel F&B teams, central kitchens and caterers, people opening a restaurant, and franchise investors.
 
 ## Product categories with buying guides / หมวดสินค้าและคู่มือเลือกซื้อ

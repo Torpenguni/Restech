@@ -135,6 +135,8 @@ export const nav: NavItem[] = [
           L("Hosted Buyer", "Hosted Buyer Programme", "/hosted-buyer-programme"),
           L("ผู้เข้าชมจากต่างประเทศ", "International Visitors", "/international-visitors"),
           L("ทำไมต้องมางาน", "Why Visit", "/why-visit"),
+          L("ปฏิทินงานแสดงสินค้า 2570", "Trade Show Calendar 2027", "/food-trade-shows-thailand-2027"),
+          L("THAIFEX กับ Restech", "THAIFEX vs Restech", "/thaifex-vs-restech"),
           L("ลงทะเบียนเข้าชม", "Visitor Registration", "/visitor-registration"),
         ],
       },

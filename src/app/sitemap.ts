@@ -27,7 +27,7 @@ function pair(path: string, opts: { in?: Lang[]; priority?: number; changeFreque
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [dir, arts, exhibitors] = await Promise.all([directorySlugs(), articleSlugs(), listExhibitors()]);
   const usedCats = new Set(exhibitors.flatMap((e) => e.category_slugs));
-  const core = ["/", "/why-visit", "/visitor-registration", "/exhibit-with-us", "/book-a-stand", "/japan-pavilion", "/show-segments", "/faqs", "/contact-us", "/join-mailing-list", "/exhibitors"];
+  const core = ["/", "/why-visit", "/visitor-registration", "/exhibit-with-us", "/book-a-stand", "/japan-pavilion", "/show-segments", "/faqs", "/contact-us", "/join-mailing-list", "/exhibitors", "/food-trade-shows-thailand-2027", "/thaifex-vs-restech"];
   return [
     ...core.flatMap((p) => pair(p, { priority: p === "/" ? 1 : 0.8 })),
     // Info pages: only the language versions with enough written content
