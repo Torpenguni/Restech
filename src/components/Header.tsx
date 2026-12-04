@@ -9,8 +9,8 @@ import type { ResolvedLink, ResolvedNav } from "@/lib/site";
 type Props = { lang: Lang; nav: ResolvedNav; register: ResolvedLink; exhibit: ResolvedLink; dateLabel: string; city: string };
 
 const ui = {
-  th: { trade: "งานแสดงสินค้าสำหรับผู้ประกอบการ", plan: "วางแผนการเดินทาง", visa: "วีซ่า", menu: "เมนู", logoAlt: "Restech 2027 งานแสดงสินค้าเทคโนโลยีร้านอาหาร" },
-  en: { trade: "International trade event", plan: "Plan your trip", visa: "Visa support", menu: "Menu", logoAlt: "Restech 2027 — Restaurant Technology Expo" },
+  th: { trade: "งานแสดงสินค้าสำหรับผู้ประกอบการ", plan: "ผู้เข้าชมต่างประเทศ", visa: "วีซ่า", menu: "เมนู", logoAlt: "Restech 2027 งานแสดงสินค้าเทคโนโลยีร้านอาหาร" },
+  en: { trade: "International trade event", plan: "International visitors", visa: "Visa support", menu: "Menu", logoAlt: "Restech 2027 — Restaurant Technology Expo" },
 };
 
 export default function Header({ lang, nav, register, exhibit, dateLabel, city }: Props) {
@@ -35,7 +35,7 @@ export default function Header({ lang, nav, register, exhibit, dateLabel, city }
             <span className="text-saffron">●</span>&nbsp; {dateLabel} &nbsp;·&nbsp; {city} &nbsp;·&nbsp; {u.trade}
           </p>
           <div className="flex items-center gap-5">
-            <Link href={localePath(lang, "/plan-your-visit")} className="hover:text-white">{u.plan}</Link>
+            <Link href={localePath(lang, "/international-visitors")} className="hover:text-white">{u.plan}</Link>
             <Link href={localePath(lang, "/visa-support")} className="hover:text-white">{u.visa}</Link>
             <span className="flex items-center gap-2 normal-case">
               {lang === "th" ? <span className="text-white" aria-current="true">ไทย</span> : <a href={thHref} hrefLang="th" lang="th" className="hover:text-white">ไทย</a>}

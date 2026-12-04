@@ -28,6 +28,19 @@ export const websiteLd = (lang: Lang) => ({
   publisher: { "@id": `${siteUrl}/#organizer` },
 });
 
+/** The recurring show. Each year's edition points to it with superEvent, so search engines and AI
+ *  assistants see Restech as an annual series rather than a one-off event. */
+export const eventSeriesLd = (lang: Lang) => ({
+  "@context": "https://schema.org",
+  "@type": "EventSeries",
+  "@id": `${siteUrl}/#series`,
+  name: "Restech",
+  alternateName: lang === "th" ? "Restech งานแสดงสินค้าเทคโนโลยีร้านอาหาร" : "Restech – Restaurant Technology Expo",
+  description: event.tagline[lang],
+  url: abs(localePath(lang, "/")),
+  organizer: { "@id": `${siteUrl}/#organizer` },
+});
+
 /** Same @id in both languages: one event, described in the page's language. */
 export const eventLd = (lang: Lang) => ({
   "@context": "https://schema.org",
@@ -57,6 +70,7 @@ export const eventLd = (lang: Lang) => ({
     },
   },
   organizer: { "@id": `${siteUrl}/#organizer` },
+  superEvent: { "@id": `${siteUrl}/#series` },
   offers: {
     "@type": "Offer",
     name: lang === "th" ? "ลงทะเบียนเข้าชมสำหรับผู้ประกอบการ" : "Trade visitor registration",

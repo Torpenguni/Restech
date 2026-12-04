@@ -9,6 +9,9 @@ The site is Thai-first: Thai pages are at the root URL, English pages under /en/
 - [ทำไมต้องมางาน](https://www.restechexpo.com/why-visit) · [English](https://www.restechexpo.com/en/why-visit)
 - [ลงทะเบียนเข้าชมฟรี](https://www.restechexpo.com/visitor-registration) · [English](https://www.restechexpo.com/en/visitor-registration)
 - [คำถามที่พบบ่อย](https://www.restechexpo.com/faqs) · [English](https://www.restechexpo.com/en/faqs)
+- [ผู้เข้าชมและผู้ออกบูธจากต่างประเทศ](https://www.restechexpo.com/international-visitors) · [English](https://www.restechexpo.com/en/international-visitors): registration in English, visa invitation letters, business matching, Hosted Buyer applications, getting to IMPACT (Don Mueang Airport is the nearer airport)
+
+Restech is an annual show focused on running restaurant businesses (operators choosing suppliers), not a food-export fair. Visitors include restaurant chains, independent restaurants, cafés, hotel F&B teams, central kitchens and caterers, people opening a restaurant, and franchise investors.
 
 ## Product categories with buying guides / หมวดสินค้าและคู่มือเลือกซื้อ
 - [หุ่นยนต์เสิร์ฟอาหารและระบบอัตโนมัติ](https://www.restechexpo.com/exhibitors/category/robot): restaurant service robots

@@ -18,7 +18,7 @@ import RegisterPopup from "@/components/RegisterPopup";
 import FloatingCta from "@/components/FloatingCta";
 import JsonLd from "@/components/JsonLd";
 import { htmlLang, initLang, isLang, langs, ogLocale } from "@/lib/i18n";
-import { eventLd, organizationLd, websiteLd } from "@/lib/schema";
+import { eventLd, eventSeriesLd, organizationLd, websiteLd } from "@/lib/schema";
 import { cta, event, resolveLink, resolveNav } from "@/lib/site";
 
 export const viewport = { themeColor: "#0b0f24" };
@@ -45,7 +45,7 @@ export default async function RootLayout({ children, params }: { children: React
   return (
     <html lang={htmlLang[lang]}>
       <body>
-        <JsonLd data={[organizationLd, websiteLd(lang), eventLd(lang)]} />
+        <JsonLd data={[organizationLd, websiteLd(lang), eventSeriesLd(lang), eventLd(lang)]} />
         <Header
           lang={lang}
           nav={resolveNav(lang)}

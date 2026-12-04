@@ -86,7 +86,7 @@ const L = (th: string, en: string, href: string): NavLink => ({ label: { th, en 
 
 const travel: NavGroup = {
   title: { th: "การเดินทาง", en: "Travel" },
-  links: [L("วางแผนการเข้าชม", "Plan Your Visit", "/plan-your-visit"), L("วีซ่า", "Visa Support", "/visa-support"), L("เที่ยวกรุงเทพฯ", "Visiting Bangkok", "/visiting-bangkok")],
+  links: [L("ผู้เข้าชมจากต่างประเทศ", "International Visitors", "/international-visitors"), L("วีซ่า", "Visa Support", "/visa-support"), L("เที่ยวกรุงเทพฯ", "Visiting Bangkok", "/visiting-bangkok")],
 };
 
 export const nav: NavItem[] = [
@@ -133,6 +133,7 @@ export const nav: NavItem[] = [
         links: [
           L("เงื่อนไขการเข้างาน", "Admission Policy", "/admission-policy"),
           L("Hosted Buyer", "Hosted Buyer Programme", "/hosted-buyer-programme"),
+          L("ผู้เข้าชมจากต่างประเทศ", "International Visitors", "/international-visitors"),
           L("ทำไมต้องมางาน", "Why Visit", "/why-visit"),
           L("ลงทะเบียนเข้าชม", "Visitor Registration", "/visitor-registration"),
         ],
@@ -260,6 +261,27 @@ export const faqs: { q: Tx; a: Tx }[] = [
     a: {
       th: "ได้ ทั้งบริษัทไทยและต่างประเทศจองบูธได้ที่หน้าจองบูธ ทีมงานจะติดต่อกลับภายใน 2 วันทำการพร้อมแผนผังและแพ็กเกจ",
       en: "Yes. Local and international companies can book a stand; our team replies within 2 working days with the floor plan and packages.",
+    },
+  },
+  {
+    q: { th: "Restech ต่างจากงานแสดงสินค้าอาหารทั่วไปอย่างไร", en: "How is Restech different from other food trade shows?" },
+    a: {
+      th: "Restech เน้นเรื่องการทำธุรกิจร้านอาหาร ไม่ใช่งานส่งออกอาหาร สินค้าในงานคือสิ่งที่ร้านใช้ในการทำงานจริง ตั้งแต่ระบบ POS หุ่นยนต์ อุปกรณ์ครัว วัตถุดิบ บรรจุภัณฑ์ จนถึงแฟรนไชส์ ผู้เข้าชมหลักคือเจ้าของร้านและผู้บริหารเชนที่กำลังเลือกซัพพลายเออร์ ผู้จัดงานคือบริษัท เพนกวิน เอ็กซ์ จำกัด ซึ่งทำสื่อ คอมมูนิตี้ และหลักสูตรสำหรับคนทำร้านอาหาร",
+      en: "Restech is about running a restaurant business, not food export. Exhibitors sell what restaurants use day to day — POS, robotics, kitchen equipment, ingredients, packaging and franchises — and most visitors are owners and chain managers choosing suppliers. It is organised by Penguin X Co., Ltd., which runs media, community and training for restaurant operators.",
+    },
+  },
+  {
+    q: { th: "ผู้เข้าชมจากต่างประเทศมางานได้ไหม ขอหนังสือเชิญสำหรับวีซ่าได้อย่างไร", en: "Can international visitors attend, and how do I get a visa invitation letter?" },
+    a: {
+      th: "ได้ ลงทะเบียนเข้าชมออนไลน์ซึ่งมีหน้าภาษาอังกฤษ แล้วส่งอีเมลที่ใช้ลงทะเบียน ชื่อตามหนังสือเดินทาง และชื่อบริษัทมาที่ info@penguinx.co เพื่อขอหนังสือเชิญ ดูรายละเอียดทั้งหมดได้ที่หน้าผู้เข้าชมและผู้ออกบูธจากต่างประเทศ",
+      en: "Yes. Register online (an English version is available), then email info@penguinx.co with your registration email, your name as in your passport and your company name to request an invitation letter. See the International Visitors page for full details.",
+    },
+  },
+  {
+    q: { th: "Business Matching คืออะไร สมัครอย่างไร", en: "What is Business Matching?" },
+    a: {
+      th: "Business Matching คือบริการนัดเจรจาล่วงหน้า ผู้เข้าชมบอกว่ากำลังมองหาสินค้าหรือบริการอะไร ทีมงานจะจับคู่และนัดหมายกับผู้ออกบูธที่เกี่ยวข้องก่อนวันงาน สมัครได้ที่หน้า Business Matching",
+      en: "Business Matching is a pre-arranged meeting service: tell us what you are looking for and our team books meetings with relevant exhibitors before the show. Apply on the Business Matching page.",
     },
   },
   {

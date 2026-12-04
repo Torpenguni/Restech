@@ -26,6 +26,41 @@ const tips = [
   { title: { th: "ใช้แผนผังงาน", en: "Use the floor map" }, desc: { th: "เดินตามโซนเพื่อประหยัดเวลา", en: "Navigate zones efficiently with the venue map." } },
 ];
 
+// Who the show is for, one card per visitor type, each pointing to the sectors that type usually buys
+// from (modelled on the "Find Your People" section of nationalrestaurantshow.com).
+const audiences = [
+  {
+    title: { th: "เชนร้านอาหารและร้านหลายสาขา", en: "Restaurant chains & multi-branch groups" },
+    desc: { th: "ระบบ POS ที่ดูยอดทุกสาขาได้ในที่เดียว ระบบสมาชิกและ CRM ระบบชำระเงิน และหุ่นยนต์ที่ช่วยลดภาระพนักงานหน้าร้าน", en: "POS that consolidates every branch, loyalty and CRM, payments, and robots that take load off front-of-house staff." },
+    href: "/exhibitors/category/pos",
+  },
+  {
+    title: { th: "ร้านอาหารอิสระและ SME", en: "Independent restaurants & SMEs" },
+    desc: { th: "อุปกรณ์ครัวที่คุ้มกับขนาดร้าน ซัพพลายเออร์วัตถุดิบ บรรจุภัณฑ์สำหรับเดลิเวอรี และระบบที่ช่วยคุมต้นทุนโดยไม่ต้องจ้างคนเพิ่ม", en: "Right-sized kitchen equipment, ingredient suppliers, delivery packaging and tools that control costs without adding headcount." },
+    href: "/exhibitors/category/equipment",
+  },
+  {
+    title: { th: "คาเฟ่และร้านเครื่องดื่ม", en: "Cafés & beverage shops" },
+    desc: { th: "เครื่องชงกาแฟ อุปกรณ์ร้านกาแฟ วัตถุดิบเครื่องดื่ม และบรรจุภัณฑ์สำหรับสั่งกลับบ้าน", en: "Coffee machines, café equipment, beverage ingredients and takeaway packaging." },
+    href: "/exhibitors/category/cafe-solution",
+  },
+  {
+    title: { th: "โรงแรมฝ่ายอาหารและเครื่องดื่ม", en: "Hotel F&B teams" },
+    desc: { th: "อุปกรณ์ครัวสำหรับปริมาณมาก ระบบจัดการขยะอาหาร และโซลูชันที่ช่วยลดค่าพลังงานในครัว", en: "High-volume kitchen equipment, food-waste systems and solutions that cut kitchen energy costs." },
+    href: "/exhibitors/category/waste-solution",
+  },
+  {
+    title: { th: "ครัวกลาง จัดเลี้ยง และโรงงานอาหาร", en: "Central kitchens, catering & food production" },
+    desc: { th: "ผู้รับผลิต OEM อุปกรณ์ครัวอุตสาหกรรม และบรรจุภัณฑ์สำหรับส่งอาหารไปหลายสาขา", en: "OEM manufacturers, industrial kitchen equipment and packaging for supplying many outlets." },
+    href: "/exhibitors/category/oem",
+  },
+  {
+    title: { th: "คนที่กำลังจะเปิดร้านและนักลงทุนแฟรนไชส์", en: "New operators & franchise investors" },
+    desc: { th: "เทียบแบรนด์แฟรนไชส์ร้านอาหาร คาเฟ่ และเครื่องดื่ม พร้อมดูอุปกรณ์และระบบที่ต้องใช้ตั้งแต่วันเปิดร้าน", en: "Compare restaurant, café and beverage franchise brands, and see the equipment and systems you need from day one." },
+    href: "/exhibitors/category/franchise",
+  },
+];
+
 export default async function WhyVisit({ params }: Props) {
   await initLang(params);
   return (
@@ -57,6 +92,16 @@ export default async function WhyVisit({ params }: Props) {
         </div>
       </section>
       <section className="section-y">
+        <div className="container-x">
+          <SectionHead
+            center
+            title={tt("ใครควรมางาน Restech", "Who Restech Is For")}
+            intro={tt("เลือกกลุ่มที่ตรงกับธุรกิจของคุณ แล้วดูหมวดสินค้าและผู้ออกบูธที่เกี่ยวข้อง", "Find your part of the industry, then see the sectors and exhibitors that matter to you.")}
+          />
+          <CardGrid numbered={false} items={audiences.map((a) => ({ title: t(a.title), desc: t(a.desc), href: a.href }))} />
+        </div>
+      </section>
+      <section className="bg-mist section-y">
         <div className="container-x">
           <SectionHead center title={tt("ใช้เวลาในงานให้คุ้ม", "How to Maximise Your Visit")} />
           <ol className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-5 md:gap-4">

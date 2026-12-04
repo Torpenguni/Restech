@@ -211,6 +211,58 @@ const defs: Record<string, Def> = {
     ],
     cta: "register",
   },
+  "international-visitors": {
+    eyebrow: visitor,
+    title: x("ผู้เข้าชมและผู้ออกบูธจากต่างประเทศ", "International Visitors & Exhibitors"),
+    intro: x(
+      "Restech 2027 เปิดรับผู้ซื้อและผู้ออกบูธจากต่างประเทศ หน้านี้รวมสิ่งที่ต้องรู้ก่อนเดินทางมาประเทศไทย ตั้งแต่การลงทะเบียน หนังสือเชิญสำหรับขอวีซ่า การนัดเจรจาธุรกิจ จนถึงการเดินทางไปอิมแพ็ค เมืองทองธานี",
+      "Restech 2027 welcomes buyers and exhibitors from outside Thailand. This page brings together what you need before you travel: registration, visa invitation letters, business meetings and getting to IMPACT Muang Thong Thani.",
+    ),
+    sections: [
+      s(
+        "ทำไมผู้ซื้อต่างชาติควรมา Restech",
+        "Why international buyers come to Restech",
+        "ประเทศไทยเป็นหนึ่งในตลาดร้านอาหารที่มีความหลากหลายที่สุดในเอเชียตะวันออกเฉียงใต้ ทั้งเชนร้านอาหาร คาเฟ่ ร้านอิสระ และแบรนด์แฟรนไชส์ Restech รวมผู้ให้บริการระบบ POS หุ่นยนต์ อุปกรณ์ครัว วัตถุดิบ บรรจุภัณฑ์ และแฟรนไชส์ไว้ในงานเดียว ผู้ซื้อจากต่างประเทศจึงเทียบซัพพลายเออร์ ดูสินค้าจริง และพบผู้ประกอบการร้านอาหารไทยได้ในทริปเดียว",
+        "Thailand is one of Southeast Asia's most varied restaurant markets, from national chains and cafés to independent restaurants and franchise brands. Restech puts POS, robotics, kitchen equipment, ingredient, packaging and franchise suppliers in one hall, so buyers from abroad can compare suppliers, see products working and meet Thai operators in a single trip.",
+      ),
+      s(
+        "ลงทะเบียนเข้าชม",
+        "Register to visit",
+        "ผู้เข้าชมจากต่างประเทศลงทะเบียนออนไลน์ได้ที่หน้าลงทะเบียนเข้าชม หน้าเว็บมีทั้งภาษาไทยและภาษาอังกฤษ หลังลงทะเบียนจะได้รับ QR สำหรับเข้างานทางอีเมล งานนี้เป็นงานสำหรับผู้ประกอบการและบุคคลในธุรกิจ อายุ 18 ปีขึ้นไป",
+        "International visitors register online on the Visitor Registration page, available in Thai and English. Your QR entry badge is emailed after registration. Restech is a trade event for industry professionals aged 18 and above.",
+      ),
+      s(
+        "หนังสือเชิญสำหรับขอวีซ่า",
+        "Visa invitation letters",
+        "หากต้องใช้หนังสือเชิญประกอบการขอวีซ่า ให้ลงทะเบียนเข้าชมหรือจองบูธก่อน แล้วติดต่อทีมงานที่ info@penguinx.co พร้อมอีเมลที่ใช้ลงทะเบียน ชื่อตามหนังสือเดินทาง และชื่อบริษัท โปรดตรวจสอบเงื่อนไขวีซ่าของประเทศคุณกับสถานทูตหรือสถานกงสุลไทย เพราะหนังสือเชิญไม่ใช่การรับรองว่าจะได้รับวีซ่า",
+        "If you need an invitation letter for a visa application, register as a visitor or book a stand first, then email info@penguinx.co with your registration email, your name as it appears in your passport and your company name. Check the visa rules for your nationality with the Thai embassy or consulate; an invitation letter does not guarantee a visa.",
+      ),
+      s(
+        "นัดเจรจาธุรกิจล่วงหน้า",
+        "Pre-arranged business meetings",
+        "ผู้ซื้อที่มีแผนจัดซื้อชัดเจนสมัคร Business Matching เพื่อให้ทีมงานจับคู่และนัดหมายกับผู้ออกบูธที่ตรงความต้องการก่อนวันงาน ผู้บริหารธุรกิจร้านอาหารหลายสาขาสมัครโปรแกรม Hosted Buyer ได้ ทีมงานจะพิจารณาใบสมัครและแจ้งรายละเอียดกลับไป",
+        "Buyers with active purchasing plans can apply for Business Matching, and our team will arrange meetings with relevant exhibitors before the show. Owners and senior managers of multi-branch operations can apply for the Hosted Buyer Programme; our team reviews each application and replies with details.",
+      ),
+      s(
+        "สำหรับผู้ออกบูธจากต่างประเทศ",
+        "For international exhibitors",
+        "บริษัทจากต่างประเทศจองบูธได้ที่หน้าจองบูธ ทีมงานจะติดต่อกลับภายใน 2 วันทำการพร้อมแผนผังและแพ็กเกจ ผู้ออกบูธจากญี่ปุ่นดูข้อมูล Japan Pavilion ซึ่งมีส่วนภาษาญี่ปุ่น หากต้องการออกบูธเป็นกลุ่มในนามประเทศหรือสมาคม ติดต่อทีมงานเพื่อหารือการจัดพาวิลเลียน",
+        "Companies from outside Thailand can book a stand on the Book a Stand page; our team replies within 2 working days with the floor plan and packages. Japanese companies can see the Japan Pavilion page, which includes a Japanese-language section. To exhibit as a national or association group, contact us to discuss a pavilion.",
+      ),
+      s(
+        "การเดินทางไปงาน",
+        "Getting to the venue",
+        "งานจัดที่อิมแพ็ค เมืองทองธานี จังหวัดนนทบุรี ทางตอนเหนือของกรุงเทพฯ สนามบินดอนเมืองอยู่ใกล้งานกว่าสนามบินสุวรรณภูมิ ผู้เข้าชมส่วนใหญ่เดินทางด้วยแท็กซี่หรือแอปเรียกรถ ดูข้อมูลการเดินทางและที่พักเพิ่มเติมได้ที่หน้าเที่ยวกรุงเทพฯ",
+        "The show is at IMPACT Exhibition Center, Muang Thong Thani, Nonthaburi, in the north of Greater Bangkok. Don Mueang Airport (DMK) is closer to the venue than Suvarnabhumi (BKK). Most visitors arrive by taxi or ride-hailing app. See Visiting Bangkok for travel and accommodation information.",
+      ),
+    ],
+    children: [
+      { title: x("ลงทะเบียนเข้าชม", "Visitor Registration"), desc: x("ลงทะเบียนออนไลน์และรับ QR เข้างาน", "Register online and receive your QR badge."), href: "/visitor-registration" },
+      { title: x("Business Matching", "Business Matching"), desc: x("นัดเจรจากับผู้ออกบูธก่อนวันงาน", "Book meetings with exhibitors before the show."), href: "/business-matching" },
+      { title: x("Japan Pavilion", "Japan Pavilion"), desc: x("ผู้ออกบูธจากญี่ปุ่น มีส่วนภาษาญี่ปุ่น", "Japanese exhibitors, with a Japanese-language section."), href: "/japan-pavilion" },
+    ],
+    cta: "both",
+  },
   "venue-map": {
     eyebrow: essentials,
     title: x("แผนผังงาน", "Venue Map"),
