@@ -5,7 +5,15 @@ import { useState } from "react";
 type Status = { state: "idle" | "loading" | "success" | "error"; message?: string };
 
 /** Converts a form into JSON (multi-value fields -> arrays, "consent_marketing" -> boolean, + UTM params) and POSTs it. */
-export function useSubmit(endpoint: string, arrayFields: string[] = []) {
+const thErrors: Record<string, string> = {
+  mismatch: "อีเมลทั้งสองช่องไม่ตรงกัน",
+  network: "เชื่อมต่อไม่ได้ กรุณาลองใหม่อีกครั้ง",
+  generic: "เกิดข้อผิดพลาด กรุณาลองใหม่อีกครั้ง",
+  duplicate: "อีเมลนี้ลงทะเบียนแล้ว",
+};
+
+export function useSubmit(endpoint: string, arrayFields: string[] = [], lang: "th" | "en" = "en") {
+  const th = lang === "th";
   const [status, setStatus] = useState<Status>({ state: "idle" });
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -16,7 +24,7 @@ export function useSubmit(endpoint: string, arrayFields: string[] = []) {
       body[key] = arrayFields.includes(key) ? fd.getAll(key) : fd.get(key);
     }
     if (fd.has("email_confirm") && fd.get("email_confirm") !== fd.get("email")) {
-      setStatus({ state: "error", message: "Email addresses do not match." });
+      setStatus({ state: "error", message: th ? thErrors.mismatch : "Email addresses do not match." });
       return;
     }
     delete body.email_confirm;
@@ -32,9 +40,9 @@ export function useSubmit(endpoint: string, arrayFields: string[] = []) {
       const res = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
       const json = await res.json().catch(() => ({}));
       if (res.ok && json.ok) setStatus({ state: "success" });
-      else setStatus({ state: "error", message: json.error ?? "Something went wrong." });
+      else setStatus({ state: "error", message: th ? (res.status === 409 ? thErrors.duplicate : thErrors.generic) : json.error ?? "Something went wrong." });
     } catch {
-      setStatus({ state: "error", message: "Network error. Please try again." });
+      setStatus({ state: "error", message: th ? thErrors.network : "Network error. Please try again." });
     }
   }
 

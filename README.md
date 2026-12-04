@@ -66,3 +66,13 @@ Spam: a honeypot field is included; add Cloudflare Turnstile before launch.
 - [ ] Staff admin: lists, CSV export, check-in scanner (Supabase Auth)
 - [ ] Thai language version
 - [ ] Paid tickets (Omise) if required
+
+
+## Languages (Thai-first, Dec 2026)
+
+- Thai pages live at the root (`/why-visit`), English under `/en` (`/en/why-visit`). Every page is in `src/app/[lang]/`.
+- `next.config.ts` rewrites root URLs to `/th/...` internally; `/th/...` 301s to the root, so each page has one Thai URL.
+- Copy is bilingual in `src/lib/site.ts`, `src/lib/pages.ts`, `src/lib/categories.ts`; use `t()`, `tt()` and `lp()` from `src/lib/i18n.ts` in server components (call `initLang(params)` first in every page and `generateMetadata`).
+- Category hubs (`/exhibitors/category/<slug>`) carry buying-guide copy from `src/content/hubs.ts`; the old `/segments/*` pages 301 to them.
+- Articles have one language (`articles.lang`). Run `supabase/migrations/0003_thai_first.sql`.
+- Event listing facts for external calendars: `docs/event-listing.md`.

@@ -6,23 +6,7 @@ import { getSupabase } from "./supabase";
 // supabase/migrations/0002_directory_media.sql). The team enters data in the back office (PenguinX Event).
 // Category definitions are kept in code too, so category pages render even before the database has rows.
 
-export type Category = { slug: string; name: string; nameTh: string; intro: string };
-
-// Taxonomy taken from the product categories on the old restechexpo.com stand-booking form.
-export const categories: Category[] = [
-  { slug: "pos", name: "POS & Restaurant Management Systems", nameTh: "ระบบ POS และระบบบริหารร้าน", intro: "Point-of-sale, back-office, inventory and multi-branch management systems for restaurants and cafés." },
-  { slug: "marketing-technology", name: "Marketing Technology", nameTh: "เทคโนโลยีการตลาด", intro: "CRM, loyalty, online ordering, social and digital marketing tools that bring customers back." },
-  { slug: "fintech-banking", name: "Fintech & Banking", nameTh: "ฟินเทคและบริการทางการเงิน", intro: "Payments, lending, accounting and financial services built for food businesses." },
-  { slug: "equipment", name: "Kitchen Equipment", nameTh: "อุปกรณ์ครัวร้านอาหาร", intro: "Commercial kitchen equipment, refrigeration, cooking and dishwashing systems." },
-  { slug: "robot", name: "Robotics & Automation", nameTh: "หุ่นยนต์และระบบอัตโนมัติ", intro: "Service robots, cooking automation and smart kitchen devices." },
-  { slug: "food-supplier", name: "Food & Ingredient Suppliers", nameTh: "ซัพพลายเออร์วัตถุดิบ", intro: "Ingredients, sauces, beverages and food products supplied to restaurants." },
-  { slug: "cafe-solution", name: "Café Solutions", nameTh: "โซลูชันสำหรับคาเฟ่", intro: "Coffee machines, beverage ingredients and equipment for cafés and bakeries." },
-  { slug: "packaging", name: "Packaging", nameTh: "บรรจุภัณฑ์", intro: "Food packaging for dine-in, takeaway and delivery." },
-  { slug: "waste-solution", name: "Waste Solutions", nameTh: "การจัดการขยะและของเสีย", intro: "Food-waste tracking, recycling and solutions that cut waste cost." },
-  { slug: "oem", name: "OEM & Private Label", nameTh: "OEM และสินค้าแบรนด์ตัวเอง", intro: "Manufacturers producing sauces, products and packaging under your own brand." },
-  { slug: "service", name: "Services", nameTh: "บริการสำหรับร้านอาหาร", intro: "Consulting, design, staffing, training and other services for restaurant businesses." },
-];
-export const categoryBySlug = (slug: string) => categories.find((c) => c.slug === slug);
+export { categories, categoryBySlug, zones, type Category } from "./categories";
 
 export type Exhibitor = {
   slug: string;
@@ -31,6 +15,7 @@ export type Exhibitor = {
   logo_url: string | null;
   website: string | null;
   description: string | null;
+  description_th: string | null;
   category_slugs: string[];
   booth_no?: string | null;
   pavilion?: string | null;
@@ -41,6 +26,7 @@ export type Product = {
   slug: string;
   name: string;
   description: string | null;
+  description_th?: string | null;
   images: string[];
   specs: Record<string, string>;
   price_range: string | null;
@@ -48,7 +34,7 @@ export type Product = {
   organization: { slug: string; name: string } | null;
 };
 
-const ORG_FIELDS = "slug,name,country,logo_url,website,description,category_slugs,event_exhibitors(booth_no,pavilion,published,events(edition_year))";
+const ORG_FIELDS = "slug,name,country,logo_url,website,description,description_th,category_slugs,event_exhibitors(booth_no,pavilion,published,events(edition_year))";
 
 type OrgRow = Omit<Exhibitor, "years" | "booth_no" | "pavilion"> & {
   event_exhibitors?: { booth_no: string | null; pavilion: string | null; published: boolean; events: { edition_year: number } | null }[];
@@ -64,6 +50,7 @@ function toExhibitor(r: OrgRow, currentYear: number): Exhibitor {
     logo_url: r.logo_url,
     website: r.website,
     description: r.description,
+    description_th: r.description_th ?? null,
     category_slugs: r.category_slugs ?? [],
     booth_no: current?.booth_no ?? null,
     pavilion: current?.pavilion ?? null,
@@ -107,7 +94,7 @@ export async function getProduct(slug: string): Promise<Product | null> {
   if (!db) return null;
   const { data, error } = await db
     .from("products")
-    .select("slug,name,description,images,specs,price_range,category_slug,organizations(slug,name)")
+    .select("slug,name,description,description_th,images,specs,price_range,category_slug,organizations(slug,name)")
     .eq("slug", slug)
     .eq("published", true)
     .maybeSingle();

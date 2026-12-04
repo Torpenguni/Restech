@@ -76,3 +76,9 @@ h1 em, h2 em, p em { font-style: normal; }
   & th { @apply border border-line bg-mist px-3 py-2 text-left font-semibold; }
   & td { @apply border border-line bg-white px-3 py-2 align-top; }
 }
+
+/* Thai script: no letter-spacing (tracked Thai is hard to read and breaks vowel/tone-mark stacking). */
+html[lang="th"] [class*="tracking-"],
+html[lang="th"] .eyebrow {
+  letter-spacing: normal !important;
+}

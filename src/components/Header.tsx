@@ -1,12 +1,26 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { cta, event, nav } from "@/lib/site";
+import { basePath, localePath, type Lang } from "@/lib/locale";
+import type { ResolvedLink, ResolvedNav } from "@/lib/site";
 
-export default function Header() {
+type Props = { lang: Lang; nav: ResolvedNav; register: ResolvedLink; exhibit: ResolvedLink; dateLabel: string; city: string };
+
+const ui = {
+  th: { trade: "งานแสดงสินค้าสำหรับผู้ประกอบการ", plan: "วางแผนการเดินทาง", visa: "วีซ่า", menu: "เมนู", logoAlt: "Restech 2027 งานแสดงสินค้าเทคโนโลยีร้านอาหาร" },
+  en: { trade: "International trade event", plan: "Plan your trip", visa: "Visa support", menu: "Menu", logoAlt: "Restech 2027 — Restaurant Technology Expo" },
+};
+
+export default function Header({ lang, nav, register, exhibit, dateLabel, city }: Props) {
   const [open, setOpen] = useState<number | null>(null);
   const [mobile, setMobile] = useState(false);
+  const base = basePath(usePathname() ?? "/");
+  const thHref = localePath("th", base);
+  const enHref = localePath("en", base);
+  const u = ui[lang];
+  const home = localePath(lang, "/");
   const close = () => {
     setOpen(null);
     setMobile(false);
@@ -18,23 +32,23 @@ export default function Header() {
       <div className="hidden border-b border-white/10 text-[11px] font-medium uppercase tracking-[0.18em] text-white/60 md:block">
         <div className="container-x flex h-9 items-center justify-between">
           <p>
-            <span className="text-saffron">●</span>&nbsp; {event.dateLabel} &nbsp;·&nbsp; {event.city}, Thailand &nbsp;·&nbsp; International trade event
+            <span className="text-saffron">●</span>&nbsp; {dateLabel} &nbsp;·&nbsp; {city} &nbsp;·&nbsp; {u.trade}
           </p>
           <div className="flex items-center gap-5">
-            <Link href="/plan-your-visit" className="hover:text-white">Plan your trip</Link>
-            <Link href="/visa-support" className="hover:text-white">Visa support</Link>
-            <span className="flex items-center gap-2">
-              <span className="text-white">EN</span>
+            <Link href={localePath(lang, "/plan-your-visit")} className="hover:text-white">{u.plan}</Link>
+            <Link href={localePath(lang, "/visa-support")} className="hover:text-white">{u.visa}</Link>
+            <span className="flex items-center gap-2 normal-case">
+              {lang === "th" ? <span className="text-white" aria-current="true">ไทย</span> : <a href={thHref} hrefLang="th" lang="th" className="hover:text-white">ไทย</a>}
               <span className="text-white/30">|</span>
-              <Link href="/th" className="hover:text-white">ไทย</Link>
+              {lang === "en" ? <span className="text-white" aria-current="true">EN</span> : <a href={enHref} hrefLang="en" lang="en" className="hover:text-white">EN</a>}
             </span>
           </div>
         </div>
       </div>
       <div className="container-x flex h-16 items-center md:h-20 justify-between gap-6" onMouseLeave={() => setOpen(null)}>
-        <Link href="/" className="shrink-0" onClick={close}>
+        <Link href={home} className="shrink-0" onClick={close}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/logo-2027.webp" alt="Restech 2027 — Restaurant Technology Expo" className="h-10 w-auto md:h-12" />
+          <img src="/images/logo-2027.webp" alt={u.logoAlt} className="h-10 w-auto md:h-12" />
         </Link>
 
         {/* Mega menu — 5 top-level items */}
@@ -87,11 +101,11 @@ export default function Header() {
 
         {/* Utility buttons: Register Now · Be an Exhibitor · language */}
         <div className="hidden items-center gap-2 xl:flex">
-          <Link href={cta.register.href} className="btn-primary !px-5 !py-2.5 uppercase">{cta.register.label}</Link>
-          <Link href={cta.exhibit.href} className="btn-ghost !px-5 !py-2.5 uppercase">{cta.exhibit.label}</Link>
+          <Link href={register.href} className="btn-primary !px-5 !py-2.5 uppercase">{register.label}</Link>
+          <Link href={exhibit.href} className="btn-ghost !px-5 !py-2.5 uppercase">{exhibit.label}</Link>
         </div>
 
-        <button className="-mr-2 p-2 xl:hidden" aria-label="Menu" aria-expanded={mobile} onClick={() => setMobile(!mobile)}>
+        <button className="-mr-2 p-2 xl:hidden" aria-label={u.menu} aria-expanded={mobile} onClick={() => setMobile(!mobile)}>
           <span className="text-2xl">{mobile ? "✕" : "☰"}</span>
         </button>
       </div>
@@ -115,10 +129,10 @@ export default function Header() {
               </details>
             ))}
             <div className="grid grid-cols-2 gap-3 pt-3">
-              <Link href={cta.register.href} onClick={close} className="btn-primary">{cta.register.label}</Link>
-              <Link href={cta.exhibit.href} onClick={close} className="btn-ghost">{cta.exhibit.label}</Link>
+              <Link href={register.href} onClick={close} className="btn-primary">{register.label}</Link>
+              <Link href={exhibit.href} onClick={close} className="btn-ghost">{exhibit.label}</Link>
             </div>
-            <Link href="/th" onClick={close} className="block pt-2 text-center text-sm">ไทย</Link>
+            <a href={lang === "th" ? enHref : thHref} hrefLang={lang === "th" ? "en" : "th"} className="block py-3 text-center text-sm">{lang === "th" ? "English" : "ภาษาไทย"}</a>
           </div>
         </div>
       )}

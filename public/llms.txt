@@ -1,17 +1,27 @@
-# Restech – Restaurant Technology Expo 2027
+# Restech 2027 — งานแสดงสินค้าเทคโนโลยีร้านอาหาร / Restaurant Technology Expo
 
-> Restech is Thailand's trade exhibition for restaurant technology, kitchen equipment, ingredients, packaging and services. Restech 2027 takes place 26–28 August 2027 at IMPACT Exhibition Center, Muang Thong Thani (Nonthaburi, Greater Bangkok). Organised by Penguin X Co., Ltd. Trade visitor registration is free.
+> Restech is Thailand's trade exhibition for restaurant technology, kitchen equipment, ingredients, packaging, franchises and services. Restech 2027 takes place 26–28 August 2027 (26–28 สิงหาคม 2570) at IMPACT Exhibition Center, Muang Thong Thani, Nonthaburi (Greater Bangkok). Organised by Penguin X Co., Ltd. (บริษัท เพนกวิน เอ็กซ์ จำกัด). Entry is free for trade visitors who register online.
 
-## Event
-- [About Restech](https://www.restechexpo.com/about-restech): dates, venue, who exhibits, who visits, organiser
-- [Why visit](https://www.restechexpo.com/why-visit): for restaurant and café owners, chains, hotel F&B and franchise groups
-- [Visitor registration](https://www.restechexpo.com/visitor-registration): free registration and QR badge
-- [FAQs](https://www.restechexpo.com/faqs)
+The site is Thai-first: Thai pages are at the root URL, English pages under /en/.
 
-## Exhibitors
-- [Exhibit with us](https://www.restechexpo.com/exhibit-with-us) and [Book a stand](https://www.restechexpo.com/book-a-stand)
-- [Japan Pavilion](https://www.restechexpo.com/japan-pavilion): Japanese food-service equipment and products
-- [Exhibitor list](https://www.restechexpo.com/exhibitors): suppliers by category (POS, kitchen equipment, food suppliers, packaging, fintech, robotics and more)
+## Event / ข้อมูลงาน
+- [เกี่ยวกับ Restech](https://www.restechexpo.com/about-restech) · [English](https://www.restechexpo.com/en/about-restech): dates, venue, who exhibits, who visits, organiser
+- [ทำไมต้องมางาน](https://www.restechexpo.com/why-visit) · [English](https://www.restechexpo.com/en/why-visit)
+- [ลงทะเบียนเข้าชมฟรี](https://www.restechexpo.com/visitor-registration) · [English](https://www.restechexpo.com/en/visitor-registration)
+- [คำถามที่พบบ่อย](https://www.restechexpo.com/faqs) · [English](https://www.restechexpo.com/en/faqs)
+
+## Product categories with buying guides / หมวดสินค้าและคู่มือเลือกซื้อ
+- [หุ่นยนต์เสิร์ฟอาหารและระบบอัตโนมัติ](https://www.restechexpo.com/exhibitors/category/robot): restaurant service robots
+- [ระบบ POS และโปรแกรมร้านอาหาร](https://www.restechexpo.com/exhibitors/category/pos): restaurant POS and management software
+- [บรรจุภัณฑ์อาหาร](https://www.restechexpo.com/exhibitors/category/packaging): takeaway and delivery packaging
+- [แฟรนไชส์ร้านอาหาร](https://www.restechexpo.com/exhibitors/category/franchise): restaurant, café and beverage franchises
+- [อุปกรณ์ร้านอาหารและอุปกรณ์ครัว](https://www.restechexpo.com/exhibitors/category/equipment): commercial kitchen equipment
+- [ซัพพลายเออร์วัตถุดิบ](https://www.restechexpo.com/exhibitors/category/food-supplier), [อุปกรณ์ร้านกาแฟ](https://www.restechexpo.com/exhibitors/category/cafe-solution), [เทคโนโลยีการตลาด](https://www.restechexpo.com/exhibitors/category/marketing-technology), [ระบบชำระเงิน](https://www.restechexpo.com/exhibitors/category/fintech-banking), [OEM](https://www.restechexpo.com/exhibitors/category/oem), [การจัดการขยะอาหาร](https://www.restechexpo.com/exhibitors/category/waste-solution), [บริการร้านอาหาร](https://www.restechexpo.com/exhibitors/category/service)
+
+## Exhibitors / ผู้ออกบูธ
+- [ทำไมต้องออกบูธ](https://www.restechexpo.com/exhibit-with-us) and [จองบูธ](https://www.restechexpo.com/book-a-stand)
+- [Japan Pavilion](https://www.restechexpo.com/japan-pavilion): Japanese food-service equipment and products (Japanese-language section included)
+- [รายชื่อผู้ออกบูธ](https://www.restechexpo.com/exhibitors)
 
 ## Insights
 - [Restech Insights](https://www.restechexpo.com/insights): news, buyer's guides, case studies and market reports for restaurant businesses

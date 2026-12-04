@@ -1,0 +1,76 @@
+import Link from "next/link";
+import { CardGrid, CtaBand, PageHero, SectionHead } from "@/components/Sections";
+import { initLang, lp, t, tt } from "@/lib/i18n";
+import { pageMeta } from "@/lib/seo";
+import { cta, event, photos, whyVisit } from "@/lib/site";
+
+type Props = { params: Promise<{ lang: string }> };
+
+export async function generateMetadata({ params }: Props) {
+  await initLang(params);
+  return pageMeta({
+    path: "/why-visit",
+    title: tt("ทำไมต้องมางาน Restech 2027", "Why Visit"),
+    description: tt(
+      "เหตุผลที่เจ้าของร้านอาหารควรมางาน Restech 2027: เทียบระบบ POS อุปกรณ์ครัว วัตถุดิบ บรรจุภัณฑ์ และแฟรนไชส์ได้ในวันเดียว เข้าชมฟรี 26–28 สิงหาคม 2570 อิมแพ็ค",
+      "Why visit Restech 2027: meet restaurant technology, kitchen equipment, ingredient and packaging suppliers in one place. Free entry for trade visitors, 26–28 August 2027 at IMPACT.",
+    ),
+  });
+}
+
+const tips = [
+  { title: { th: "วางแผนก่อนมา", en: "Plan your meetings" }, desc: { th: "คัดหมวดสินค้าและผู้ออกบูธที่ตรงกับสิ่งที่ร้านต้องการ", en: "Shortlist the exhibitors and sectors that match your priorities." } },
+  { title: { th: "นัดล่วงหน้า", en: "Pre-arrange appointments" }, desc: { th: "ใช้ Business Matching นัดซัพพลายเออร์ก่อนวันงาน", en: "Use business matching to book supplier meetings before the show." } },
+  { title: { th: "จัดตารางของตัวเอง", en: "Build your agenda" }, desc: { th: "เลือกหัวข้อสัมมนาและการสาธิตที่อยากดู", en: "Add conference sessions and demos to your plan." } },
+  { title: { th: "ดูหมวดข้างเคียง", en: "Explore beyond your category" }, desc: { th: "ระบบที่เชื่อมต่อกันได้มักให้ประโยชน์มากที่สุด", en: "Visit adjacent sectors — integrations are where the value is." } },
+  { title: { th: "ใช้แผนผังงาน", en: "Use the floor map" }, desc: { th: "เดินตามโซนเพื่อประหยัดเวลา", en: "Navigate zones efficiently with the venue map." } },
+];
+
+export default async function WhyVisit({ params }: Props) {
+  await initLang(params);
+  return (
+    <>
+      <PageHero eyebrow={tt("ผู้เข้าชม", "Visitor")} title={tt("เทียบซัพพลายเออร์ร้านอาหารได้ครบในวันเดียว", "Step into Asia's Restaurant Technology Marketplace")} intro={`${t(event.dateLabel)} · ${t(event.venue)}`}>
+        <Link href={lp(cta.register.href)} className="btn-primary uppercase">{t(cta.register.label)}</Link>
+        <Link href={lp(cta.exhibitorList.href)} className="btn-blue uppercase">{tt("ดูรายชื่อผู้ออกบูธ", "View Exhibitor List")}</Link>
+      </PageHero>
+      <section className="section-y">
+        <div className="container-x">
+          <div className="mb-10 grid grid-cols-2 gap-3 md:grid-cols-5">
+            {[photos.showFloor, photos.mainStage, photos.exhibitorDemo, photos.robotDemo, photos.networking].map((src, i) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img key={src} src={src} alt="" loading="lazy" className={`photo aspect-square w-full rounded-2xl ${i === 4 ? "hidden md:block" : ""}`} />
+            ))}
+          </div>
+          <p className="mx-auto max-w-3xl text-center text-base text-ink/70 md:text-lg">
+            {tt(
+              "Restech 2027 รวมผู้ให้บริการระบบ POS หุ่นยนต์ อุปกรณ์ครัว วัตถุดิบ บรรจุภัณฑ์ แฟรนไชส์ และบริการสำหรับร้านอาหารไว้ในงานเดียว เดินเทียบหลายเจ้า ลองของจริง และขอใบเสนอราคาได้ภายในวันเดียว",
+              "Restech 2027 brings POS, robotics, kitchen equipment, ingredient, packaging, franchise and service providers for restaurants together under one roof — compare suppliers, try the products and get quotes in a single day.",
+            )}
+          </p>
+        </div>
+      </section>
+      <section className="bg-mist section-y">
+        <div className="container-x">
+          <SectionHead center title={tt("ทำไม Restech คือที่ที่ควรมา", "Why Restech Is the Definitive Platform for Growth")} />
+          <CardGrid items={whyVisit.map((w) => ({ title: t(w.title), desc: t(w.desc) }))} />
+        </div>
+      </section>
+      <section className="section-y">
+        <div className="container-x">
+          <SectionHead center title={tt("ใช้เวลาในงานให้คุ้ม", "How to Maximise Your Visit")} />
+          <ol className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-5 md:gap-4">
+            {tips.map((x, i) => (
+              <li key={x.title.en} className="rounded-2xl border border-ink/10 p-5 text-sm">
+                <span className="text-2xl font-semibold text-brand">{i + 1}</span>
+                <h3 className="mt-2 font-bold">{t(x.title)}</h3>
+                <p className="mt-1 text-ink/70">{t(x.desc)}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+      <CtaBand title={tt("ลงทะเบียนเข้าชมฟรี", "Get your free trade pass")} mode="register" />
+    </>
+  );
+}
